@@ -5,8 +5,7 @@ const sampleData = [
     "id": 1,
     "category": "General",
     "question": "What services does NovaTech Solutions provide?",
-    "answer": "We offer web development, mobile app development, UI/UX design, cloud "
-
+    "answer": "We offer web development, mobile app development, UI/UX design, cloud solutions, and ongoing technical support for businesses of all sizes." 
   },
   {
     "id": 2,
@@ -55,48 +54,44 @@ const sampleData = [
 
 
 function App() {
-  const [input, setInput] = useState("")
-  const [data] = useState(sampleData)
-  const [selectedId, setSelectedId] = useState(null)
+  const [input,setInput] = useState("")
+  const [data,setData] = useState(sampleData)
+  const [showId,setShowId] = useState(null)
 
-  function handleShow(id) {
-    setSelectedId(prev => (prev === id ? null : id))
+
+  const filterdData = data.filter((item)=>{
+    return item.question.toLowerCase().includes(input.toLowerCase())
+  })
+
+  function handleShow(id){
+      setShowId(prev=>prev == id ? null:id)
   }
-
-  const filteredData = data.filter(item =>
-    item.question.toLowerCase().includes(input.toLowerCase()) 
-    
-  )
-
   return (
-    <div className='bg-pink-200 w-full '>
-      <div className='flex justify-between '>
-        <h1 className='font-bold text-4xl ms-10   md:flex justify-between'>FAQ</h1>
-        <input 
-          placeholder='search..'
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          name='input'
-          className='border rounded px-2 py-1 md:m-1'
-        />
+    <div className='bg-linear-to-b from-blue-200 to bg-green-200 min-h-screen' >
+      <div className='flex items-center justify-around py-3 shadow-lg'>
+        <h1 className='text-2xl font-bold'>FAQ</h1>
+        <input type="text" 
+        onChange={(e)=>setInput(e.target.value)}
+        value={input}
+        className='border rounded-lg px-2 py-1'
+        placeholder='search...'
+         />
+
       </div>
-      <div className='m-20 '>
-        {filteredData.map(dt => (
-          <div key={dt.id} className='mb-4'>
-            <div
-              onClick={() => handleShow(dt.id)}
-              className='bg-white mt-5 p-5 rounded-lg cursor-pointer transition'
-            >
-              {dt.question}
-            </div>
-            {selectedId === dt.id && (
-              <div className='bg-white p-5 rounded-sm border border-t-0 shadow-sm'>
-                <p className='text-gray-700'>{dt.answer}</p>
-              </div>
-            )}
+
+      <div className='w-2/3 m-auto '>
+        {filterdData.map((dt)=>(
+          <div >
+            <div onClick={()=>handleShow(dt.id)} className='bg-white mt-3 max-w-[50%] rounded-2xl p-2 mx-auto'>{dt.question}</div>
+            {showId == dt.id && 
+            <div className='bg-black rounded-2xl
+             text-white px-1 py-1 max-w-[50%] mx-auto mt-2 '>{dt.answer}</div>
+            }
           </div>
+         
         ))}
       </div>
+
     </div>
   )
 }
